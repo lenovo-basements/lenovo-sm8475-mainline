@@ -129,6 +129,17 @@ config VIDEO_HI556
 	  To compile this driver as a module, choose M here: the
 	  module will be called hi556.
 
+config VIDEO_HI1339
+	tristate "Hynix Hi-1339 sensor support"
+	depends on OF || COMPILE_TEST
+	select V4L2_CCI_I2C
+	help
+	  This is a Video4Linux2 sensor driver for the SK Hynix
+	  Hi-1339 13MP camera.
+
+	  To compile this driver as a module, choose M here: the
+	  module will be called hi1339.
+
 config VIDEO_HI846
 	tristate "Hynix Hi-846 sensor support"
 	help
