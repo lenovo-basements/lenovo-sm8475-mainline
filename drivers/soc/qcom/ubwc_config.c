@@ -67,6 +67,16 @@ static const struct qcom_ubwc_cfg_data ubwc_4_0_hbb16 = {
 	.highest_bank_bit = 16,
 };
 
+/*
+ * Lenovo Legion Y700 Gen 2 (2023) "asphalt": the generic sm8450/sm8475
+ * UBWC_4_0 default of highest_bank_bit=16 produces corrupt (banded)
+ * framebuffer output on this board's actual DRAM; 15 is correct here.
+ */
+static const struct qcom_ubwc_cfg_data ubwc_4_0_hbb15_asphalt = {
+	.ubwc_enc_version = UBWC_4_0,
+	.highest_bank_bit = 15,
+};
+
 static const struct qcom_ubwc_cfg_data ubwc_5_0_hbb15 = {
 	.ubwc_enc_version = UBWC_5_0,
 	/* TODO: highest_bank_bit = 14 for LP_DDR4 */
@@ -116,6 +126,7 @@ static const struct of_device_id qcom_ubwc_configs[] __maybe_unused = {
 	{ .compatible = "qcom,apq8016", .data = &no_ubwc_data },
 	{ .compatible = "qcom,apq8026", .data = &no_ubwc_data },
 	{ .compatible = "qcom,apq8074", .data = &no_ubwc_data },
+	{ .compatible = "lenovo,asphalt-row", .data = &ubwc_4_0_hbb15_asphalt },
 	{ .compatible = "qcom,apq8096", .data = &ubwc_1_0_hbb15 },
 	{ .compatible = "qcom,eliza", .data = &ubwc_5_0_hbb15 },
 	{ .compatible = "qcom,glymur", .data = &glymur_data},
